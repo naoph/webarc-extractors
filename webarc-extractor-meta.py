@@ -45,9 +45,9 @@ def extract_favicon(soup, url):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("url", type=url_type)
-    parser.add_argument("cookies-unused")
+    parser.add_argument("cookies_unused")
     args = parser.parse_args()
-    (url, cookies) = (args.url, args.cookies)
+    (url, cookies) = (args.url, args.cookies_unused)
     response = requests.get(url, headers=HEADERS)
     data = response.content
     soup = bs4.BeautifulSoup(data, parser="lxml", features="lxml")
